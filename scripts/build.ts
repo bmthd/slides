@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { cpSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 type Deck = { dir: string; file: string };
@@ -55,16 +55,20 @@ const titleOf = ({ dir, file }: Deck) => {
 const entities: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
 const escape = (text: string) => text.replace(/[&<>"]/g, (char) => entities[char]!);
 
-const items = decks
+const origin = "https://slides.bmth.dev";
+
+const listed = decks
   .filter((deck) => !unlisted.has(deck.dir))
-  .map((deck) => ({ ...deck, title: titleOf(deck) }))
-  .sort((a, b) => b.dir.localeCompare(a.dir))
-  .map(({ dir, title }) => {
-    const pdf = readdirSync(join(root, dir)).find((file) => file.endsWith(".pdf"));
-    const pdfLink = pdf ? ` <a class="pdf" href="/${dir}/${pdf}">PDF</a>` : "";
-    return `      <li><a href="/${dir}/">${escape(title)}</a>${pdfLink}</li>`;
-  })
+  .map((deck) => ({ dir: deck.dir, title: titleOf(deck), path: `/${deck.dir}/` }))
+  .sort((a, b) => b.dir.localeCompare(a.dir));
+
+const items = listed
+  .map(({ title, path }) => `      <li><a href="${path}">${escape(title)}</a></li>`)
   .join("\n");
+
+const api = {
+  slides: listed.map(({ title, path }) => ({ title, url: origin + path })),
+};
 
 const page = (body: string) => `<!doctype html>
 <html lang="ja">
@@ -74,7 +78,6 @@ const page = (body: string) => `<!doctype html>
     <title>slides.bmth.dev</title>
     <style>
       body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.8; }
-      .pdf { font-size: 0.8em; color: #666; margin-left: 0.5em; }
     </style>
   </head>
   <body>
@@ -84,6 +87,9 @@ ${body}
 `;
 
 writeFileSync(join(dist, "index.html"), page(`    <h1>Slides</h1>\n    <ul>\n${items}\n    </ul>`));
+mkdirSync(join(dist, "api"), { recursive: true });
+writeFileSync(join(dist, "api/slides.json"), `${JSON.stringify(api, null, 2)}\n`);
+writeFileSync(join(dist, "_headers"), "/api/*\n  Access-Control-Allow-Origin: *\n");
 writeFileSync(join(dist, "404.html"), page(`    <h1>Not Found</h1>\n    <p><a href="/">一覧へ戻る</a></p>`));
 
 console.log(`Built ${decks.length} decks into dist/`);
