@@ -9,5 +9,6 @@ export default defineConfig({
       notFoundHandling: "404-page",
     },
     domains: ["slides.bmth.dev"],
+    previewUrls: true,
   },
 });
