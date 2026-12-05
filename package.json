@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.ts",
+    "dev": "node scripts/dev.ts",
     "deploy": "pnpm build && cf deploy ./dist",
     "deploy:preview": "pnpm build && cf previews deploy ./dist"
   },
