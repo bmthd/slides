@@ -1,5 +1,6 @@
 ---
 marp: true
+title: 値・型・名前空間の「三重定義」でReactコンポーネントをより柔軟に設計する
 theme: default
 style: |
   :root {

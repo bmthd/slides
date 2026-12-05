@@ -1,0 +1,15 @@
+{
+  "name": "slides",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "deploy": "pnpm build && cf deploy ./dist",
+    "deploy:preview": "pnpm build && cf previews deploy ./dist"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "4.5.1",
+    "cf": "1.0.0-rc.7"
+  },
+  "packageManager": "pnpm@12.18.0"
+}
