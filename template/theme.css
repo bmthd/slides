@@ -150,7 +150,7 @@ th {
   background: var(--panel);
 }
 
-/* スライドID: 原稿層 script.md との契約。ソースにだけ残し、画面には出さない */
+/* スライドID: 旧3層テンプレートのデッキに残る span を画面に出さない */
 .sid {
   display: none;
 }
