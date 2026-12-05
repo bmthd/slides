@@ -2,6 +2,7 @@
 title: formの複雑さに立ち向かう
 author: じょうげん
 marp: true
+date: 2025-02-14
 theme: default
 ---
 
