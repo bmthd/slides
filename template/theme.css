@@ -1,0 +1,208 @@
+/* @theme jougen */
+/*
+ * 自分の型 v1（2026-12-05）
+ * 土台: freee デザインシステムの仕組み（色は役割で決める／プライマリ基準の段階／
+ *       背景は二択に固定／意味色は色相ごとに指名／太字は指定ウェイトで作る）
+ * 差し替え: アクセント = クリアスカイ #0077C7、モチーフ = 丸数字、署名 = イベント名＋日付
+ */
+@import 'default';
+
+:root {
+  --ink: #1f2430;
+  --muted: #6b7280;
+  --accent: #0077c7;
+  --accent-dark: #005a94;
+  --accent-tint: #e6f4fb;
+  --panel: #f4f9fc;
+  --line: #d7e3ea;
+  --dark: #1f2430;
+}
+
+section {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  color: var(--ink);
+  background: #ffffff;
+  padding: 56px 64px 72px;
+  font-size: 26px;
+  line-height: 1.5;
+}
+
+/* 署名（左下）: front-matter の footer が入る */
+section footer {
+  position: absolute;
+  left: 64px;
+  bottom: 24px;
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* ページネーション（右下）: 現在頁 / 総頁数 */
+section::after {
+  content: attr(data-marpit-pagination) " / " attr(data-marpit-pagination-total);
+  position: absolute;
+  right: 64px;
+  bottom: 24px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+h1 {
+  font-size: 44px;
+  line-height: 1.3;
+  margin: 0 0 24px;
+}
+h2 {
+  font-size: 32px;
+  margin: 0 0 16px;
+}
+p {
+  margin: 0 0 12px;
+}
+ul,
+ol {
+  margin: 0;
+  padding-left: 1.2em;
+}
+li {
+  margin-bottom: 8px;
+}
+strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+code {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--panel);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+pre {
+  background: var(--dark);
+  color: #f9fafb;
+  border-radius: 8px;
+  padding: 20px 24px;
+  font-size: 20px;
+  line-height: 1.55;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 24px;
+}
+th,
+td {
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  text-align: left;
+}
+th {
+  background: var(--panel);
+}
+
+/* スライドID（右上）: 原稿層 script.md との契約。頁番号では対応させない */
+.sid {
+  position: absolute;
+  top: 24px;
+  right: 64px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+/* 表紙 */
+section.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+section.cover h1 {
+  font-size: 68px;
+  line-height: 1.25;
+}
+section.cover .sub {
+  font-size: 28px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+section.cover .who {
+  margin-top: 48px;
+  font-size: 22px;
+}
+
+/* 扉（区切りの問い） */
+section.divider {
+  background: var(--dark);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+section.divider h1 {
+  font-size: 56px;
+  color: #ffffff;
+}
+section.divider footer,
+section.divider::after,
+section.divider .sid {
+  color: #9ca3af;
+}
+
+/* 一言スライド */
+section.phrase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+section.phrase h1 {
+  font-size: 92px;
+  letter-spacing: 0.02em;
+}
+
+/* 数字スライド */
+.bignum {
+  font-size: 128px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+/* 2カラム */
+.cols {
+  display: flex;
+  gap: 40px;
+}
+.cols > div {
+  flex: 1;
+}
+.panel {
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 20px 24px;
+}
+
+/* 丸数字モチーフ（ヘルプの図の注釈番号と共通の記号） */
+.step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.72em;
+  font-weight: 700;
+  margin-right: 0.4em;
+  vertical-align: 0.12em;
+}
