@@ -59,25 +59,15 @@ const origin = "https://slides.bmth.dev";
 
 const listed = decks
   .filter((deck) => !unlisted.has(deck.dir))
-  .map((deck) => {
-    const pdf = readdirSync(join(root, deck.dir)).find((file) => file.endsWith(".pdf"));
-    return { dir: deck.dir, title: titleOf(deck), path: `/${deck.dir}/`, pdfPath: pdf ? `/${deck.dir}/${pdf}` : undefined };
-  })
+  .map((deck) => ({ dir: deck.dir, title: titleOf(deck), path: `/${deck.dir}/` }))
   .sort((a, b) => b.dir.localeCompare(a.dir));
 
 const items = listed
-  .map(({ title, path, pdfPath }) => {
-    const pdfLink = pdfPath ? ` <a class="pdf" href="${pdfPath}">PDF</a>` : "";
-    return `      <li><a href="${path}">${escape(title)}</a>${pdfLink}</li>`;
-  })
+  .map(({ title, path }) => `      <li><a href="${path}">${escape(title)}</a></li>`)
   .join("\n");
 
 const api = {
-  slides: listed.map(({ title, path, pdfPath }) => ({
-    title,
-    url: origin + path,
-    ...(pdfPath && { pdf: origin + pdfPath }),
-  })),
+  slides: listed.map(({ title, path }) => ({ title, url: origin + path })),
 };
 
 const page = (body: string) => `<!doctype html>
@@ -88,7 +78,6 @@ const page = (body: string) => `<!doctype html>
     <title>slides.bmth.dev</title>
     <style>
       body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.8; }
-      .pdf { font-size: 0.8em; color: #666; margin-left: 0.5em; }
     </style>
   </head>
   <body>
