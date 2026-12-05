@@ -1,5 +1,6 @@
 ---
 marp: true
+date: 2025-08-22
 title: TanStack DB
 description: TanStack DB の紹介
 theme: jougen
