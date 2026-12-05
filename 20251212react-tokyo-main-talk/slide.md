@@ -4,32 +4,31 @@ title: 読みやすいコードとはなにか？
 # theme: default
 # class: lead
 # paginate: true
-headingDivider: 2
 style: |
-img {
-display: block;
-margin: 1em auto;
-max-width: 90%;
-max-height: 80vh;
-object-fit: contain;
-}
-section > img:only-child,
-section > p:only-child > img:only-child {
-max-width: 95%;
-max-height: 85vh;
-margin-left: auto;
-margin-right: auto;
-}
-section > p:only-child {
-text-align: center;
-}
-img[alt~="inline"] {
-display: inline;
-margin: 0;
-max-width: none;
-max-height: 1em;
-vertical-align: middle;
-}
+  img {
+  display: block;
+  margin: 1em auto;
+  max-width: 90%;
+  max-height: 80vh;
+  object-fit: contain;
+  }
+  section > img:only-child,
+  section > p:only-child > img:only-child {
+  max-width: 95%;
+  max-height: 85vh;
+  margin-left: auto;
+  margin-right: auto;
+  }
+  section > p:only-child {
+  text-align: center;
+  }
+  img[alt~="inline"] {
+  display: inline;
+  margin: 0;
+  max-width: none;
+  max-height: 1em;
+  vertical-align: middle;
+  }
 ---
 
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
