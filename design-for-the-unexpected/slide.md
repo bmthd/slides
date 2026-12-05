@@ -2,6 +2,7 @@
 marp: true
 theme: jougen
 title: 設計は、想定外のためにある
+date: 2026-12-11
 size: 16:9
 paginate: true
 transition: fade

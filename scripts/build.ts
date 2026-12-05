@@ -52,6 +52,13 @@ const titleOf = ({ dir, file }: Deck) => {
   return (title ?? heading ?? dir).trim();
 };
 
+// Listed decks are ordered by the `date:` (YYYY-MM-DD) in their front matter, newest first.
+const dateOf = (deck: Deck) => {
+  const date = frontMatterOf(read(deck)).match(/^date:\s*(\d{4}-\d{2}-\d{2})\s*$/m)?.[1];
+  if (!date) throw new Error(`Missing \`date: YYYY-MM-DD\` in front matter: ${deck.dir}/${deck.file}`);
+  return date;
+};
+
 const entities: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
 const escape = (text: string) => text.replace(/[&<>"]/g, (char) => entities[char]!);
 
@@ -59,8 +66,8 @@ const origin = "https://slides.bmth.dev";
 
 const listed = decks
   .filter((deck) => !unlisted.has(deck.dir))
-  .map((deck) => ({ dir: deck.dir, title: titleOf(deck), path: `/${deck.dir}/` }))
-  .sort((a, b) => b.dir.localeCompare(a.dir));
+  .map((deck) => ({ title: titleOf(deck), date: dateOf(deck), path: `/${deck.dir}/` }))
+  .sort((a, b) => b.date.localeCompare(a.date));
 
 const items = listed
   .map(({ title, path }) => `      <li><a href="${path}">${escape(title)}</a></li>`)

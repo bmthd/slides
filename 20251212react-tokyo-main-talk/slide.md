@@ -1,6 +1,7 @@
 ---
 marp: true
 title: 読みやすいコードとはなにか？
+date: 2025-12-12
 # theme: default
 # class: lead
 # paginate: true

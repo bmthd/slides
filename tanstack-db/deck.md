@@ -1,6 +1,7 @@
 ---
 marp: true
 title: TanStack DB
+date: 2025-08-22
 description: TanStack DB の紹介
 theme: jougen
 size: 16:9

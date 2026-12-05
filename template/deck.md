@@ -1,5 +1,6 @@
 ---
 marp: true
+date: YYYY-MM-DD
 theme: jougen
 size: 16:9
 paginate: true
