@@ -2,11 +2,13 @@
 marp: true
 theme: jougen
 size: 16:9
+paginate: true
 transition: fade
 footer: 'イベント名 ・ YYYY.MM.DD（曜）'
 ---
 
 <!-- _class: cover -->
+<!-- _paginate: false -->
 <!-- _footer: '' -->
 
 <span class="sid">S01</span>

@@ -37,6 +37,16 @@ section footer {
   letter-spacing: 0.04em;
 }
 
+/* ページネーション（右下）: 現在頁のみ。総頁数は出さない */
+section::after {
+  content: attr(data-marpit-pagination);
+  position: absolute;
+  right: 64px;
+  bottom: 24px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
 h1 {
   font-size: 44px;
   line-height: 1.3;
@@ -140,11 +150,6 @@ th {
   background: var(--panel);
 }
 
-/* 頁番号は出さない（front-matter に paginate: true が残っていても消す） */
-section::after {
-  display: none;
-}
-
 /* スライドID: 原稿層 script.md との契約。ソースにだけ残し、画面には出さない */
 .sid {
   display: none;
@@ -183,7 +188,8 @@ section.divider h1 {
   font-size: 56px;
   color: #ffffff;
 }
-section.divider footer {
+section.divider footer,
+section.divider::after {
   color: #9ca3af;
 }
 
