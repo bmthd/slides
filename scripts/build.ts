@@ -7,30 +7,46 @@ type Deck = { dir: string; file: string };
 const root = join(import.meta.dirname, "..");
 const dist = join(root, "dist");
 const ignored = new Set(["node_modules", "dist", "scripts", ".git", ".github", ".vscode", ".cloudflare"]);
+// Built and reachable by path, but not listed on the index page.
+const unlisted = new Set(["template"]);
 
 rmSync(dist, { recursive: true, force: true });
 
-const decks = readdirSync(root, { withFileTypes: true })
+const files = readdirSync(root, { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && !ignored.has(entry.name))
-  .flatMap((dir) =>
-    readdirSync(join(root, dir.name))
-      .filter((file) => file.endsWith(".md"))
-      .map((file): Deck => ({ dir: dir.name, file })),
-  );
+  .flatMap((dir) => readdirSync(join(root, dir.name)).map((file) => ({ dir: dir.name, file })));
+
+const frontMatterOf = (source: string) => source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+const read = ({ dir, file }: Deck) => readFileSync(join(root, dir, file), "utf8");
+
+const decks = files.filter((deck) => deck.file.endsWith(".md") && /^marp:\s*true\s*$/m.test(frontMatterOf(read(deck))));
+const themes = files
+  .filter((css) => css.file.endsWith(".css") && read(css).includes("@theme"))
+  .map(({ dir, file }) => join(root, dir, file));
+
+const duplicated = decks.find((deck, i) => decks.findIndex((other) => other.dir === deck.dir) !== i);
+if (duplicated) throw new Error(`Only one Marp deck per directory is supported: ${duplicated.dir}`);
 
 for (const { dir, file } of decks) {
   const outDir = join(dist, dir);
   cpSync(join(root, dir), outDir, { recursive: true, filter: (src) => !src.endsWith(".md") });
   execFileSync(
     join(root, "node_modules/.bin/marp"),
-    ["--html", "--no-stdin", join(root, dir, file), "-o", join(outDir, "index.html")],
+    [
+      join(root, dir, file),
+      "--html",
+      "--no-stdin",
+      "-o",
+      join(outDir, "index.html"),
+      ...themes.flatMap((theme) => ["--theme-set", theme]),
+    ],
     { stdio: "inherit" },
   );
 }
 
 const titleOf = ({ dir, file }: Deck) => {
-  const source = readFileSync(join(root, dir, file), "utf8");
-  const frontMatter = source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+  const source = read({ dir, file });
+  const frontMatter = frontMatterOf(source);
   const title = frontMatter.match(/^title:\s*(.+)$/m)?.[1];
   const heading = source.slice(frontMatter.length).match(/^#{1,2}\s+(.+)$/m)?.[1];
   return (title ?? heading ?? dir).trim();
@@ -40,6 +56,7 @@ const entities: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;
 const escape = (text: string) => text.replace(/[&<>"]/g, (char) => entities[char]!);
 
 const items = decks
+  .filter((deck) => !unlisted.has(deck.dir))
   .map((deck) => ({ ...deck, title: titleOf(deck) }))
   .sort((a, b) => b.dir.localeCompare(a.dir))
   .map(({ dir, title }) => {
@@ -49,7 +66,7 @@ const items = decks
   })
   .join("\n");
 
-const page = (body) => `<!doctype html>
+const page = (body: string) => `<!doctype html>
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
