@@ -1,0 +1,70 @@
+import { execFileSync } from "node:child_process";
+import { cpSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const root = new URL("..", import.meta.url).pathname;
+const dist = join(root, "dist");
+const ignored = new Set(["node_modules", "dist", "scripts", ".git", ".github", ".vscode", ".wrangler"]);
+
+rmSync(dist, { recursive: true, force: true });
+
+const decks = readdirSync(root, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && !ignored.has(entry.name))
+  .flatMap((dir) =>
+    readdirSync(join(root, dir.name))
+      .filter((file) => file.endsWith(".md"))
+      .map((file) => ({ dir: dir.name, file })),
+  );
+
+for (const { dir, file } of decks) {
+  const outDir = join(dist, dir);
+  cpSync(join(root, dir), outDir, { recursive: true, filter: (src) => !src.endsWith(".md") });
+  execFileSync(
+    join(root, "node_modules/.bin/marp"),
+    ["--html", join(root, dir, file), "-o", join(outDir, "index.html")],
+    { stdio: "inherit" },
+  );
+}
+
+const titleOf = ({ dir, file }) => {
+  const source = readFileSync(join(root, dir, file), "utf8");
+  const frontMatter = source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
+  const title = frontMatter.match(/^title:\s*(.+)$/m)?.[1];
+  const heading = source.slice(frontMatter.length).match(/^#{1,2}\s+(.+)$/m)?.[1];
+  return (title ?? heading ?? dir).trim();
+};
+
+const escape = (text) =>
+  text.replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char]);
+
+const items = decks
+  .map((deck) => ({ ...deck, title: titleOf(deck) }))
+  .sort((a, b) => b.dir.localeCompare(a.dir))
+  .map(({ dir, title }) => {
+    const pdf = readdirSync(join(root, dir)).find((file) => file.endsWith(".pdf"));
+    const pdfLink = pdf ? ` <a class="pdf" href="/${dir}/${pdf}">PDF</a>` : "";
+    return `      <li><a href="/${dir}/">${escape(title)}</a>${pdfLink}</li>`;
+  })
+  .join("\n");
+
+const page = (body) => `<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>slides.bmth.dev</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.8; }
+      .pdf { font-size: 0.8em; color: #666; margin-left: 0.5em; }
+    </style>
+  </head>
+  <body>
+${body}
+  </body>
+</html>
+`;
+
+writeFileSync(join(dist, "index.html"), page(`    <h1>Slides</h1>\n    <ul>\n${items}\n    </ul>`));
+writeFileSync(join(dist, "404.html"), page(`    <h1>Not Found</h1>\n    <p><a href="/">一覧へ戻る</a></p>`));
+
+console.log(`Built ${decks.length} decks into dist/`);

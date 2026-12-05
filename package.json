@@ -1,0 +1,15 @@
+{
+  "name": "slides",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "pnpm build && wrangler dev",
+    "deploy": "pnpm build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "4.5.1",
+    "wrangler": "4.171.0"
+  },
+  "packageManager": "pnpm@12.18.0"
+}
