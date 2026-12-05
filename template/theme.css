@@ -37,9 +37,9 @@ section footer {
   letter-spacing: 0.04em;
 }
 
-/* ページネーション（右下）: 現在頁 / 総頁数 */
+/* ページネーション（右下）: 現在頁のみ。総頁数は出さない */
 section::after {
-  content: attr(data-marpit-pagination) " / " attr(data-marpit-pagination-total);
+  content: attr(data-marpit-pagination);
   position: absolute;
   right: 64px;
   bottom: 24px;
