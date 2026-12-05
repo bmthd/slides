@@ -150,14 +150,9 @@ th {
   background: var(--panel);
 }
 
-/* スライドID（右上）: 原稿層 script.md との契約。頁番号では対応させない */
+/* スライドID: 原稿層 script.md との契約。ソースにだけ残し、画面には出さない */
 .sid {
-  position: absolute;
-  top: 24px;
-  right: 64px;
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  color: var(--muted);
+  display: none;
 }
 
 /* 表紙 */
@@ -194,8 +189,7 @@ section.divider h1 {
   color: #ffffff;
 }
 section.divider footer,
-section.divider::after,
-section.divider .sid {
+section.divider::after {
   color: #9ca3af;
 }
 

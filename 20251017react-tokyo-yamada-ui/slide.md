@@ -1,7 +1,7 @@
 ---
 marp: true
-title: Yamada UI V2.0 ドキュメントについて
 date: 2025-10-17
+title: Yamada UI V2.0 ドキュメントについて
 # theme: default
 # class: lead
 # paginate: true

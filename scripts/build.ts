@@ -52,10 +52,9 @@ const titleOf = ({ dir, file }: Deck) => {
   return (title ?? heading ?? dir).trim();
 };
 
-// Listed decks are ordered by the `date:` (YYYY-MM-DD) in their front matter, newest first.
 const dateOf = (deck: Deck) => {
-  const date = frontMatterOf(read(deck)).match(/^date:\s*(\d{4}-\d{2}-\d{2})\s*$/m)?.[1];
-  if (!date) throw new Error(`Missing \`date: YYYY-MM-DD\` in front matter: ${deck.dir}/${deck.file}`);
+  const date = frontMatterOf(read(deck)).match(/^date:\s*["']?(\d{4}-\d{2}-\d{2})["']?\s*$/m)?.[1];
+  if (!date) throw new Error(`Add "date: YYYY-MM-DD" to the front matter of ${deck.dir}/${deck.file}`);
   return date;
 };
 
