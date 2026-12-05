@@ -150,11 +150,6 @@ th {
   background: var(--panel);
 }
 
-/* スライドID: 原稿層 script.md との契約。ソースにだけ残し、画面には出さない */
-.sid {
-  display: none;
-}
-
 /* 表紙 */
 section.cover {
   display: flex;
