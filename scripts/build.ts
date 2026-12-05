@@ -2,9 +2,11 @@ import { execFileSync } from "node:child_process";
 import { cpSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const root = new URL("..", import.meta.url).pathname;
+type Deck = { dir: string; file: string };
+
+const root = join(import.meta.dirname, "..");
 const dist = join(root, "dist");
-const ignored = new Set(["node_modules", "dist", "scripts", ".git", ".github", ".vscode", ".wrangler"]);
+const ignored = new Set(["node_modules", "dist", "scripts", ".git", ".github", ".vscode", ".cloudflare"]);
 
 rmSync(dist, { recursive: true, force: true });
 
@@ -13,7 +15,7 @@ const decks = readdirSync(root, { withFileTypes: true })
   .flatMap((dir) =>
     readdirSync(join(root, dir.name))
       .filter((file) => file.endsWith(".md"))
-      .map((file) => ({ dir: dir.name, file })),
+      .map((file): Deck => ({ dir: dir.name, file })),
   );
 
 for (const { dir, file } of decks) {
@@ -21,12 +23,12 @@ for (const { dir, file } of decks) {
   cpSync(join(root, dir), outDir, { recursive: true, filter: (src) => !src.endsWith(".md") });
   execFileSync(
     join(root, "node_modules/.bin/marp"),
-    ["--html", join(root, dir, file), "-o", join(outDir, "index.html")],
+    ["--html", "--no-stdin", join(root, dir, file), "-o", join(outDir, "index.html")],
     { stdio: "inherit" },
   );
 }
 
-const titleOf = ({ dir, file }) => {
+const titleOf = ({ dir, file }: Deck) => {
   const source = readFileSync(join(root, dir, file), "utf8");
   const frontMatter = source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
   const title = frontMatter.match(/^title:\s*(.+)$/m)?.[1];
@@ -34,8 +36,8 @@ const titleOf = ({ dir, file }) => {
   return (title ?? heading ?? dir).trim();
 };
 
-const escape = (text) =>
-  text.replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char]);
+const entities: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
+const escape = (text: string) => text.replace(/[&<>"]/g, (char) => entities[char]!);
 
 const items = decks
   .map((deck) => ({ ...deck, title: titleOf(deck) }))
