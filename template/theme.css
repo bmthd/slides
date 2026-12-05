@@ -92,6 +92,48 @@ pre code {
   color: inherit;
   padding: 0;
 }
+/* コードの配色: 暗い背景で読める明度に揃える */
+pre .hljs-comment,
+pre .hljs-quote {
+  color: #8b949e;
+}
+pre .hljs-keyword,
+pre .hljs-meta,
+pre .hljs-tag {
+  color: #ff7b72;
+}
+pre .hljs-string,
+pre .hljs-regexp,
+pre .hljs-template-tag {
+  color: #a5d6ff;
+}
+pre .hljs-title,
+pre .hljs-function,
+pre .hljs-name {
+  color: #d2a8ff;
+}
+pre .hljs-number,
+pre .hljs-literal,
+pre .hljs-attr,
+pre .hljs-attribute,
+pre .hljs-property,
+pre .hljs-variable,
+pre .hljs-built_in,
+pre .hljs-symbol {
+  color: #79c0ff;
+}
+pre .hljs-type,
+pre .hljs-params {
+  color: #ffa657;
+}
+pre .hljs-addition {
+  color: #aff5b4;
+  background: rgba(46, 160, 67, 0.15);
+}
+pre .hljs-deletion {
+  color: #ffdcd7;
+  background: rgba(248, 81, 73, 0.15);
+}
 
 table {
   border-collapse: collapse;
