@@ -12,5 +12,5 @@
     "@marp-team/marp-cli": "4.5.1",
     "cf": "1.0.0-rc.7"
   },
-  "packageManager": "pnpm@12.18.0"
+  "packageManager": "pnpm@12.26.0"
 }
