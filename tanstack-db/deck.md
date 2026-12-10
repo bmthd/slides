@@ -14,8 +14,6 @@ footer: 'React Tokyo ミートアップ #8 ・ 2025.08.22（金）'
 <!-- _paginate: false -->
 <!-- _footer: '' -->
 
-<span class="sid">S01</span>
-
 # TanStack DB
 
 <div class="sub">状態管理の新しい考え方</div>
@@ -23,8 +21,6 @@ footer: 'React Tokyo ミートアップ #8 ・ 2025.08.22（金）'
 <div class="who">じょうげん<br>React Tokyo ミートアップ #8 ・ 2025.08.22（金）</div>
 
 ---
-
-<span class="sid">S02</span>
 
 # TanStackファミリー
 
@@ -38,8 +34,6 @@ footer: 'React Tokyo ミートアップ #8 ・ 2025.08.22（金）'
 
 ---
 
-<span class="sid">S03</span>
-
 # TanStack DBとは？
 
 * フロントエンドに **永続化層(DB)** を設けてコンポーネントからクエリする
@@ -50,15 +44,11 @@ footer: 'React Tokyo ミートアップ #8 ・ 2025.08.22（金）'
 
 <!-- _class: phrase -->
 
-<span class="sid">S04</span>
-
 # Client Side Querying
 
 データ取得の主導権をフロント側へ
 
 ---
-
-<span class="sid">S05</span>
 
 # Reactでの使い方の例
 
@@ -78,8 +68,6 @@ export const drawCalcCollection = createCollection(
 
 ---
 
-<span class="sid">S06</span>
-
 # `useLiveQuery` でクエリする
 
 ```ts
@@ -95,8 +83,6 @@ const { data } = useLiveQuery((q) =>
 * クエリで絞り込まれた箇所のみの部分的な**Subscribe**を実現
 
 ---
-
-<span class="sid">S07</span>
 
 # コンポーネントで使う
 
@@ -118,8 +104,6 @@ const CalculationItem = ({ calculationId }: { calculationId: string }) => {
 ```
 
 ---
-
-<span class="sid">S08</span>
 
 # 派生Collectionも可能
 
@@ -144,13 +128,15 @@ export const createDrawCalcByGameCollection = (gameTemplate: string) =>
 <!-- _class: divider -->
 <!-- _footer: '' -->
 
-<span class="sid">S09</span>
-
 # TanStack DB、なにが美味しい？
 
----
+<!--
+- 永続化層を自由に差し替え可能
+- オンメモリだけでなく、Electric SQL
+- RLS（Row Level Security）と組み合わせることで都度問い合わせすることなくクライアントが自由にデータを加工可能
+-->
 
-<span class="sid">S10</span>
+---
 
 # 永続化層を自由に差し替え可能
 
@@ -164,8 +150,6 @@ Supabase, IndexedDB, DuckDB WasmなどもAdapterを用意することで利用�
 
 ---
 
-<span class="sid">S11</span>
-
 # バックエンド実装が不要に？
 
 * **フロントエンド中心のデータ設計** が可能
@@ -173,8 +157,6 @@ Supabase, IndexedDB, DuckDB WasmなどもAdapterを用意することで利用�
 * 特定の データベースSaaS の実装に依存せずに済む
 
 ---
-
-<span class="sid">S12</span>
 
 # 状態管理のベストプラクティスを変える？
 
@@ -184,8 +166,6 @@ Supabase, IndexedDB, DuckDB WasmなどもAdapterを用意することで利用�
 * **認知負荷を大幅に削減** できるかも！
 
 ---
-
-<span class="sid">S13</span>
 
 # おまけ
 
@@ -216,8 +196,6 @@ github.com/bmthd/tcg-tool/pull/3
 </div>
 
 ---
-
-<span class="sid">S14</span>
 
 # まとめ
 
