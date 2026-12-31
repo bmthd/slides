@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "@marp-team/marp-cli": "4.5.1",
-    "cf": "1.0.0-rc.7"
+    "cf": "1.4.0"
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.31.0"
 }
